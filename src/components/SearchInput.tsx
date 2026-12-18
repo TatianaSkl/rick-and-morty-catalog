@@ -1,9 +1,12 @@
+import type { Ref } from 'react'
+
 interface SearchInputProps {
   value: string
   onChange: (value: string) => void
+  ref?: Ref<HTMLInputElement>
 }
 
-export function SearchInput({ value, onChange }: SearchInputProps) {
+export function SearchInput({ value, onChange, ref }: SearchInputProps) {
   return (
     <div className="relative w-full sm:max-w-md">
       <svg
@@ -19,6 +22,7 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
         />
       </svg>
       <input
+        ref={ref}
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}

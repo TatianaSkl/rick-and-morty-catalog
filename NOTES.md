@@ -551,3 +551,306 @@ Hover-рамка карток:
 - Початкове тестування — 16 із 16 запланованих перевірок успішні.
 - Повторне тестування після виправлення CSS-переходів — 8 із 9 перевірок успішні; під час перевірки hover виявлено недостатню помітність ефекту в темній темі.
 - Додаткове тестування після додавання зеленої рамки — 5 із 5 перевірок успішні: зелена рамка у світлій і темній темах, плавне підняття картки, збереження hover після перемикання теми, відсутність помилок у консолі.
+
+## Feature 4
+
+### Prompt
+
+Додай модальне вікно з детальною інформацією про персонажа до наявного каталогу Rick and Morty.
+
+Перед початком ознайомся з поточним кодом проєкту, CLAUDE.md та NOTES.md. Збережи наявну архітектуру, дизайн і функціональність Feature 1, Feature 2 та Feature 3.
+
+Стек залишається незмінним: Vite + React + TypeScript + Tailwind CSS v4.
+
+**Готово, коли:**
+
+- Натискання на будь-яку картку персонажа відкриває модальне вікно з інформацією саме про цього персонажа.
+- Картка доступна для відкриття з клавіатури та має зрозумілий індикатор фокусу.
+- Модальне вікно містить зображення, ім'я, статус, вид (species), тип (type), стать, місце походження (origin), останню відому локацію (location) та кількість епізодів, у яких з'являвся персонаж.
+- Для статусу використовується наявний компонент StatusBadge.
+- Якщо необов'язкове поле відсутнє або містить порожнє значення, відповідний рядок інформації не відображається.
+- У модальному вікні немає значень undefined, null або порожніх полів. Валідне значення "unknown", яке повертає API, відображається як "Unknown".
+- Для відображення деталей використовуються вже отримані дані персонажа без додаткових API-запитів.
+- Модальне вікно закривається кнопкою закриття, клавішею Escape та натисканням поза його межами.
+- Натискання всередині модального вікна не закриває його.
+- Після закриття можна відкрити іншого персонажа без відображення застарілих даних.
+- Під час відкриття модального вікна фон затемнюється, а прокручування основної сторінки блокується.
+- Якщо вміст модального вікна не поміщається на екрані, він прокручується всередині модального вікна.
+- Під час відкриття фокус переходить у модальне вікно, не виходить за його межі при натисканні Tab і Shift+Tab, а після закриття повертається до картки, яка його відкрила.
+- Модальне вікно має доступну назву, пов'язану з іменем персонажа. Кнопка закриття має зрозумілий aria-label англійською мовою.
+- Модальне вікно коректно відображається у світлій та темній темах.
+- Текст, кнопки, іконки, рамки та стани фокусу залишаються контрастними й читабельними в обох темах.
+- Зберігаються мінімалістичний дизайн, зелені акценти та наявний hover-ефект карток.
+- Відкриття та закриття модального вікна не скидає пошуковий запит, результати пошуку, вибрану тему та позицію прокручування сторінки.
+- Інтерфейс залишається англійською мовою.
+- Модальне вікно адаптивне: на мобільних пристроях інформація розташована вертикально, на більших екранах зображення та інформація можуть розташовуватися поруч.
+- Проєкт успішно проходить TypeScript check, ESLint та production build.
+
+**Технічні вимоги:**
+
+- Розглянь використання нативного HTML-елемента dialog із методом showModal(). Якщо пропонуєш інший підхід, обґрунтуй його в плані.
+- Винеси модальне вікно в окремий компонент.
+- Використовуй наявні типи TypeScript, доповнюючи їх лише необхідними полями.
+- Не використовуй any.
+- Не додавай нових залежностей без обґрунтування та мого погодження.
+- Не змінюй логіку пошуку, debounce, скасування API-запитів і перемикання теми без обґрунтованої необхідності та мого погодження.
+- Не реалізовуй пагінацію та інші функції, які не належать до Feature 4.
+
+**Перевір у браузері:**
+
+- Відкриття модального вікна натисканням на картку.
+- Відповідність деталей вибраному персонажу.
+- Відкриття кількох різних персонажів по черзі.
+- Відображення персонажа з порожнім полем type.
+- Відображення персонажа з полями зі значенням "unknown".
+- Обробку відсутніх, null та порожніх необов'язкових полів із контрольованими тестовими даними.
+- Закриття кнопкою закриття.
+- Закриття клавішею Escape.
+- Закриття натисканням поза модальним вікном.
+- Натискання всередині модального вікна.
+- Відкриття картки з клавіатури.
+- Керування фокусом через Tab і Shift+Tab.
+- Повернення фокусу до відповідної картки після закриття.
+- Блокування прокручування фонової сторінки та відновлення прокручування після закриття.
+- Прокручування довгого вмісту модального вікна на малому екрані.
+- Відображення модального вікна у світлій та темній темах.
+- Контрастність тексту, кнопок та індикаторів фокусу в обох темах.
+- Відкриття модального вікна з результатів пошуку.
+- Збереження пошукового запиту та результатів після закриття.
+- Відсутність додаткових API-запитів при відкритті та закритті модального вікна.
+- Збереження наявних hover-ефектів карток.
+- Адаптивність на ширині 375, 768, 1024 та 1280 px.
+- Відсутність необроблених помилок у консолі.
+
+Перевір результат у браузері: покажи, що перевірив, що побачив і чого не перевірив. Чітко відокремлюй перевірки з реальними даними API від перевірок із підміненими даними.
+
+Якщо в консолі є помилки, наведи їх.
+
+Не роби коміт до завершення мого рев'ю.
+
+Перед планом спитай мене про все, що незрозуміло.
+
+Після затвердження плану спершу створи в NOTES.md розділ «Feature 4» з підрозділами Prompt, Plan changes і Plan.
+
+У Prompt встав цей промпт без змін.
+
+У Plan changes перелічи українською, що я просила змінити в плані, або напиши None.
+
+У Plan встав затверджений план без змін, тільки зроби його заголовки на три рівні нижчими.
+
+### Plan changes
+
+1. Scroll lock: перевірити відсутність горизонтального зміщення контенту при відкритті та закритті модального вікна; перевірити сторінку з вертикальним скролом і без нього (наприклад, один результат пошуку); переконатися, що позиція прокручування зберігається; якщо `scrollbar-gutter` лише при відкритому dialog спричиняє зміщення, запропонувати рішення.
+2. Backdrop: перевірити звичайний клік поза модальним вікном; клік усередині, включно з внутрішніми відступами; pointerdown усередині із завершенням зовні; pointerdown зовні із завершенням усередині; виділення тексту або перетягування миші не повинно випадково закривати модальне вікно.
+3. React StrictMode: описати безпечний життєвий цикл `showModal()`, `close()`, обробників подій і cleanup; переконатися, що повторний запуск ефектів не призводить до випадкового закриття, очищення `selected` або `InvalidStateError`; перевірити багаторазове відкриття та закриття.
+4. Взаємодія з пошуком: перевірити відкриття картки під час debounce, поки відображаються попередні результати; дочекатися оновлення результатів при відкритому модальному вікні — воно має залишатися відкритим і показувати дані вибраного персонажа; якщо картка, яка відкрила модальне вікно, більше не існує, після закриття повернути фокус до поля пошуку; не змінювати логіку пошуку та API-запитів.
+5. Доступність: перевірити відкриття картки клавішами Enter і Space; Tab і Shift+Tab, коли кнопка закриття — єдиний інтерактивний елемент; контрастність індикатора фокусу картки в обох темах.
+6. Scroll lock (уточнення): якщо знадобиться вимірювання ширини scrollbar через `window.innerWidth - document.documentElement.clientWidth`, виконувати його до `showModal()`, тобто до застосування CSS-правила блокування прокручування; вимірювання має відображати початковий стан сторінки; тимчасові стилі мають коректно відновлюватися після закриття та unmount; реалізація має бути безпечною у React StrictMode; без горизонтального зміщення на сторінках зі скролом і без нього; позиція прокручування зберігається.
+7. Перевірити, що резервне повернення фокусу до SearchInput не спричиняє небажаного прокручування сторінки.
+
+### Plan
+
+#### Feature 4 — Character details modal
+
+##### Context
+Cards show image, name, status and species. Feature 4 adds a details modal opened from any card. The data already loaded by `useCharacters` is reused: no new API request. Search, debounce, request cancellation and theme logic do not change. No new dependencies, no pagination, no commit. The project has no CLAUDE.md; I read NOTES.md and the code.
+
+Decisions from your answers:
+- An empty `episode` array hides the Episodes row, like other empty optional fields.
+- New fields in the type are optional and nullable, so TypeScript forces the modal to handle missing values.
+- A small Tab/Shift+Tab handler keeps focus cycling inside the modal (it never reaches browser UI).
+- Touch hover: the current build already wraps all `hover:` classes in `@media (hover: hover)` (checked in `dist` CSS). I confirm in the browser with touch emulation and change code only if the problem reproduces. On desktop I keep the green border, the 4 px lift, the shadow, 200 ms, and a separate keyboard focus indicator.
+
+Other decisions (not specified by you):
+- Native `<dialog>` with `showModal()`: built-in modal behavior, inert background, `::backdrop`, Escape via the `cancel` event.
+- Card trigger: a native `<button>` around the name inside `<h2>`, stretched over the whole card with `after:absolute after:inset-0`. A heading cannot sit inside a button. The article gets a visible emerald focus ring with `has-[:focus-visible]:`. Hover classes stay as they are.
+- Initial focus on the close button (aria-label "Close character details"). Name via `aria-labelledby` on the heading with the character name.
+- Long content scrolls inside the dialog (`max-h` + `overflow-y-auto`).
+- Value formatting: trim; empty, null or missing → row hidden; `"unknown"` (any case) → "Unknown". Applies to species, type, gender, origin, location. Episodes show the array length.
+- Layout: below 768 px image on top and details below; from `md` image left, details right. No open/close animation.
+- Light and dark styles reuse the Feature 3 palette (slate surfaces, emerald accents, dimmed backdrop).
+
+##### Lifecycle (React StrictMode)
+- App holds `selected: Character | null`. The modal is mounted only while `selected` is not null, keyed by character id. It shows its own copy of the character, not the live list, so new search results do not change it.
+- Open: one effect calls `showModal()` only if `!dialog.open`. The StrictMode second run sees `open === true` and does nothing, so no `InvalidStateError`.
+- The effect cleanup does not call `close()`. Calling it there would fire `close` in the StrictMode re-run and clear `selected`. On a real unmount React removes the element, and the browser takes it out of the top layer.
+- Close paths: close button and backdrop call `dialog.close()`; Escape uses the native `cancel` → close. All end in one React `onClose` handler: restore focus, then `setSelected(null)`.
+- Event handlers are React props on the dialog (`onClose`, `onKeyDown`, `onPointerDown`, `onClick`), so there are no manual listeners to clean up.
+
+##### Backdrop
+- Close only when both `pointerdown` and `click` target the `<dialog>` element itself. The panel inside fills the dialog box, so padding inside the panel is not the dialog.
+- Pointer down inside and up outside: no close. Pointer down outside and up inside: no close. Text selection and drag: no close.
+
+##### Focus return
+- After close, focus the opener card button if it is still in the document (`isConnected`).
+- If the opener card is gone (search results changed while the modal was open), focus the search field. `SearchInput` gets a `ref` prop for this; its behavior and the search logic do not change.
+
+##### Scroll lock
+- First try the accepted CSS rule: `html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }`.
+- Expected problem: on a page with no vertical scrollbar (one search result), `stable` adds a gutter while open and shifts content left.
+- Proposed fix if the check confirms it: a small effect in the modal measures `innerWidth - documentElement.clientWidth` on open. It sets `scrollbar-gutter: stable` only when that width is above 0, and removes it on close. `overflow: hidden` stays in CSS. Overlay scrollbars (width 0) need nothing.
+- The measurement runs before `showModal()`, so before the CSS lock applies, and reflects the page's initial state. It is stored in a ref, so the StrictMode second effect run (dialog already open, scrollbar already hidden) reuses it and does not measure again.
+- The effect saves the previous inline `scrollbar-gutter` and restores it in cleanup, so the style is restored after close (close → `selected` null → unmount) and on any unmount. The StrictMode re-run applies it again from the ref.
+- Checks: no horizontal shift on pages with and without scroll; scroll position kept.
+- Focus fallback to the search field uses `focus({ preventScroll: true })`; I check that the page does not scroll.
+
+##### Steps
+1. Add the "Feature 4" section to `NOTES.md`: Prompt (verbatim), Plan changes (Ukrainian, or "None"), Plan (this plan, headings three levels lower).
+2. `src/types/character.ts`: add `type`, `gender`, `origin`, `location`, `episode` as optional and nullable.
+3. New `src/components/CharacterModal.tsx`: dialog, close button, details list, StatusBadge, Tab cycling, backdrop, Escape and focus handling.
+4. `src/components/CharacterCard.tsx`: card button, focus ring, `onSelect` prop.
+5. `src/components/SearchInput.tsx`: `ref` prop only.
+6. `src/App.tsx`: `selected` state, opener and search refs, render the modal.
+7. `src/index.css`: the scroll-lock rule (and the gutter fix only if needed).
+
+##### Verification
+1. `npx tsc -b`, `npm run lint`, `npm run build`.
+2. Real API, Chrome dev server (StrictMode on):
+   - Open by click; details match; several characters in a row; open and close 10 times in a row with no stale data, no `InvalidStateError`, no accidental close.
+   - Empty `type`; fields with "unknown".
+   - Close button, Escape, backdrop click.
+   - Backdrop: click inside, including panel padding; pointer down inside → up outside; down outside → up inside; text selection drag (synthetic pointer events and a real mouse drag where the tools allow).
+   - Keyboard: Tab to a card, open with Enter and with Space; Tab and Shift+Tab with the close button as the only control; focus return to the card.
+   - Scroll lock: page with scroll and page without scroll (one result); scroll position kept; content `left` offsets measured before, during and after → no horizontal shift.
+   - Search: type "Rick", open a card during the 500 ms debounce, wait for new results with the modal open → modal stays open with the same character; close → focus on the card if it exists, else on the search field. Query and results kept.
+   - Network log: no new requests on open or close.
+   - Hover kept; light and dark themes; contrast by script (text, close button, borders, modal and card focus rings, AA targets); widths 375, 768, 1024, 1280 px; console errors.
+3. Mocked data (patched `fetch`): missing, null, empty and whitespace fields; `episode: []`; long values for scrolling inside the modal on a small screen.
+4. Touch: emulate a touch device if the tools allow it, tap a card, close, check the card style. If not possible, I say so and give you DevTools steps. Emulation is not a real phone test.
+5. Report real-API checks and mocked checks separately, plus what I did not check. No commit.
+
+### Code review
+
+1. `/code-review`: три знахідки з позначкою important.
+   - `src/App.tsx:27` — race condition: `dialog.close()` одразу робить сторінку інтерактивною, а подія `close` приходить окремою задачею; картку, відкриту в цьому проміжку, пізній `closeDetails` закриває.
+     - Рішення: спершу перевірити без змін коду. Перевірка показала, що для іншого персонажа проблема не відтворюється (пізній `close` приходить на вже демонтований dialog і не доходить до React), а для того самого персонажа відтворюється: повторне відкриття «з'їдається», бо React пропускає рендер для того самого об'єкта і `showModal()` не викликається.
+     - Виправлення погоджено: замінити `selected` на `session` (`DetailsSession` з унікальним `id`, `character`, `opener`), `sessionRef` і `sessionIdRef`; новий сеанс для кожного відкриття, також того самого персонажа; `session.id` як `key` для `CharacterModal`; перевірка `sessionRef.current !== closed` у `closeDetails`; окремий `openerRef` видалити; модель `Character`, API та логіку пошуку не змінювати.
+     - Повторно протестовано. Пояснення першопричини прийнято: `DetailsSession` усуває проблему ідентифікації окремих відкриттів, а перевірка `sessionRef.current !== closed` захищає новий сеанс від застарілих подій `close`.
+     - Прийняті залишкові ризики: повторний `showModal()` на тому самому компоненті без нового сеансу або новий шлях відкриття в обхід `openDetails` можуть повернути проблему; нативне повернення фокусу браузером не перевірене в інших браузерах; швидкість живого вводу людиною не вимірювали.
+   - `src/components/CharacterModal.tsx:76` — focus trap: якщо фокус на самому `<dialog>`, Shift+Tab виводить фокус з вікна.
+     - Рішення: спершу перевірити без змін коду. Проблему підтверджено у звичайному і довгому вікні: клік по тексту, зображенню, порожньому місцю або scrollbar ставить фокус на `<dialog>`, після Shift+Tab фокус виходить з документа.
+     - Виправлення погоджено: додати `atBoundary` у `handleKeyDown`, врахувати фокус на самому dialog, зберегти поведінку Tab і Shift+Tab для кнопки закриття.
+     - Повторно протестовано. Пояснення першопричини прийнято: `atBoundary` усуває неправильне трактування фокусу на самому dialog.
+     - Прийняті залишкові ризики: елементи, яких немає в `FOCUSABLE`, порожній список інтерактивних елементів і фокус поза dialog (гіпотеза) можуть повернути проблему; Firefox і Safari не перевірено.
+   - `src/index.css:7` — scroll lock може не працювати на iOS Safari: старі версії ігнорують `overflow: hidden` на `<html>` для прокручування дотиком.
+     - Рішення: залишити без змін як неперевірений ризик, бо немає змоги підтвердити проблему на реальному iPhone. Блокування `body` або `touch-action` не додавати без підтвердженої необхідності. Точний діапазон проблемних версій Safari не вважаємо підтвердженим.
+2. Ручне рев'ю та `/code-review` Feature 4 завершено. Додаткових виправлень не потрібно.
+
+### After review
+
+1. Ручне рев'ю `CharacterModal.tsx`: загальну реалізацію, форматування значень, типізацію, семантику HTML, життєвий цикл dialog, StrictMode, scroll lock і cleanup прийнято. Перевірити два сценарії:
+   - чи залишається зображення квадратним на 768, 1024 і 1280 px з реальними, повними підміненими і довгими підміненими даними, чи не розтягується воно на висоту правої колонки (flex, `md:flex-row`, `align-items: stretch`);
+   - чи може натискання на власний scrollbar модального вікна і перетягування за його межі закрити вікно (`handlePointerDown` перевіряв лише `event.target`).
+   Обидві проблеми підтверджено: зображення 288×457–1342 px замість квадрата; у Chrome реальні дії мишею вікно не закривали, але підмінені події закрили. Рішення: додати `md:self-start` до класів `img`, мобільне розташування і розміри не змінювати; порожнє місце під зображенням при довгому вмісті прийнято; винести перевірку координат у спільну функцію `isOutsideBox()` і використати її в `handlePointerDown` та `handleClick`.
+2. Пояснити, чи ці виправлення прибирають причину чи ховають симптом. Пояснення прийнято: `md:self-start` усуває механізм небажаного розтягування зображення, а перевірка координат у `handlePointerDown` і `handleClick` усуває помилкове визначення натискання на scrollbar як натискання на backdrop. Прийняті залишкові ризики: Firefox, Safari, overlay-scrollbar і сенсорні дотики не перевірено; клік точно на межі рамки вікно не закриває; причину повторного збою API в iframe не встановлено.
+3. Залишковий ризик універсальності селектора `FOCUSABLE` прийнято, бо зараз у вікні лише одна інтерактивна кнопка.
+4. Ручне рев'ю `App.tsx`: прийнято без змін (стан `selected`, refs, `openDetails`, `closeDetails`, перевірка `isConnected`, резервне повернення фокусу до `SearchInput`, умовний рендер `CharacterModal`). `opener.focus()` використовується без `preventScroll`, на відміну від `searchRef.current.focus()`. Рішення: залишити, бо перевірки підтвердили збереження позиції прокручування, а прокручування до картки може бути корисним для клавіатурної навігації.
+5. Ручне рев'ю `CharacterCard.tsx`: прийнято без змін (типізація `CharacterCardProps`, семантика `article`, `h2` і `button`, клікабельність через `::after`, `event.currentTarget`, `aria-haspopup="dialog"`, індикатор фокусу через `has-[:focus-visible]`, hover-ефекти, теми, обрізання довгих імен). Прийнято обмеження: псевдоелемент може перекривати майбутні інтерактивні елементи картки та ускладнювати виділення тексту.
+6. Ручне рев'ю `SearchInput.tsx`, `character.ts` та `index.css`: прийнято без змін. `ref` як проп у React 19; optional і nullable поля та `CharacterPlace`; відсутність повної runtime-валідації окремих персонажів — погоджене обмеження; блокування прокручування через `html:has(dialog[open])` та обмеження підтримки сучасними браузерами прийнято; додатково обмежувати CSS-селектор не потрібно, бо в проєкті один модальний dialog.
+7. Після `/code-review` погоджено два виправлення: `DetailsSession` у `App.tsx` (окремий сеанс з унікальним `id` для кожного відкриття, перевірка `sessionRef.current !== closed`) та `atBoundary` у `handleKeyDown` у `CharacterModal.tsx` (фокус на самому dialog вважається межею).
+8. Пояснити, чи ці правки усувають причину чи лише ховають симптом. Пояснення та залишкові ризики прийнято.
+
+### Browser check
+
+Перевірки, які виконав Claude (Chrome, dev-сервер `http://localhost:5173/`, React StrictMode; текст у поле пошуку вводився скриптом через setter `value` і подію `input`; підмінені дані — через підмінений у сторінці `fetch`; ширини — через iframe; стан React читався скриптом із fiber лише для читання):
+
+Перший прогін (після реалізації), реальні дані API:
+
+- Клікнув мишею картку Rick Sanchez — відкрилося вікно: Species Human, Gender Male, Origin Earth (C-137), Last known location Citadel of Ricks, Episodes 51, рядка Type немає; скриншот.
+- Скриптом по черзі відкрив і закрив кнопкою всі 20 карток і порівняв з окремим запитом до API — 20 із 20 збіглися; порожній `type` приховано у 14, «Unknown» показано в 11; немає `undefined`, `null` і порожніх `dd`; фокус щоразу повертався на свою картку; 0 нових запитів застосунку.
+- Клікнув мишею картку Alien Googah (сторінка прокручена до 1258) — відкрилося вікно Alien Googah, фокус на кнопці закриття.
+- Натиснув Tab і Shift+Tab по 3 рази — фокус лишився на кнопці закриття.
+- Натиснув Escape — вікно закрилося, фокус на картці Alien Googah з `:focus-visible`, `scrollY` 1258.
+- Натиснув Enter на картці у фокусі — вікно відкрилося; Escape; натиснув Space — вікно відкрилося; Escape — фокус на картці.
+- Клікнув мишею всередині вікна (відступ біля правого нижнього кута, зображення, текст) — вікно відкрите.
+- Протягнув мишею зсередини на фон і з фону всередину — вікно відкрите; у журналі подій `click` на `DIALOG`, захист спрацював.
+- Клікнув мишею по фону — вікно закрилося, фокус на картці.
+- Ввів «Rick» і через 150 мс відкрив Morty Smith зі старих результатів, дочекався нових — вікно відкрите з Morty Smith; `scrollY` став 0, бо Loader замінює сітку; після закриття фокус у полі пошуку, запит «Rick», 20 карток.
+- Те саме з Rick Sanchez — картку перестворено після оновлення результатів, після закриття фокус у полі пошуку.
+- Ввів «Rick», потім «Morty», відкрив Antenna Rick, прокрутив до 600 при відкритому вікні, закрив — фокус у полі пошуку, `scrollY` 600.
+- Відкрив вікно на сторінці зі скролом (`scrollY` 500) і без скролу («Abradolf», 2 картки) — зсув контенту 0 px; варіант лише з CSS (`scrollbar-gutter: stable` завжди) на сторінці без скролу зсунув контент на 7,5 px.
+- Прокрутив коліщатком миші на фоні й над вікном — `scrollY` лишився 500; після Escape прокручування працює.
+- Iframe 375, 768, 1024, 1280 px — 1, 2, 3, 4 колонки; на 375 px вікно вертикальне, від 768 px зображення поруч з інформацією; вікно в межах екрана; на 1024 px перше завантаження дало «Failed to fetch», повтор успішний.
+- Виміряв контрастність скриптом у світлій темі — заголовок 17,83, мітки 4,76, значення 17,83, бейдж 5,09, іконка закриття 7,58, рамка фокусу кнопки закриття 3,65, рамка фокусу картки 3,49 до сторінки і 3,65 до картки, рамка кнопки закриття 1,23 (декоративна); перший замір рамок фокусу припав на CSS-перехід, повторено через 300 мс.
+- Перемкнув тему кліком і виміряв у темній темі — заголовок 16,28, мітки 6,78, бейдж 10,08, іконка закриття 9,83, рамка фокусу кнопки закриття 9,2, рамка фокусу картки 10,4 і 9,2, рамка кнопки закриття 1,72; скриншоти вікна і рамки фокусу картки.
+- Навів мишу на картку в темній темі — підняття −4 px, рамка `emerald-400`, тривалість 0,2 с; усі hover-правила карток у `@media (hover: hover)`.
+- Прочитав консоль — лише `[vite] connecting...` і `[vite] connected.`.
+
+Перший прогін, підмінені дані:
+
+- Відкрив персонажа без необов'язкових полів — показано лише Species.
+- Відкрив персонажа з `null` у всіх необов'язкових полях — жодного рядка деталей.
+- Відкрив персонажа з порожніми рядками і `episode: []` — жодного рядка деталей.
+- Відкрив персонажа з рядками з пробілів і `location: {}` — жодного рядка деталей.
+- Відкрив персонажа зі значеннями «unknown», «UNKNOWN» і «Unknown» — скрізь «Unknown», Episodes 1.
+- Відкрив персонажа з довгими значеннями — усі рядки, Episodes 120; у жодному вікні немає `undefined`, `null` і порожніх `dd`.
+- Відкрив персонажа з довгими значеннями в iframe 375 px — вікно прокручується всередині (висота вмісту 2005 px, видно 633 px), сторінка не прокрутилася; на 768, 1024 і 1280 px так само.
+
+Перевірка під час ручного рев'ю (до виправлень):
+
+- Виміряв зображення в iframe 768, 1024 і 1280 px — 288×457 (реальні дані), 288×526 (повні підмінені), 288×1270–1342 (довгі підмінені); висота дорівнювала висоті правої колонки.
+- Тимчасово задав зображенню `align-self: flex-start` у сторінці — 288×288 в усіх трьох випадках; скриншот.
+- Клікнув мишею по повзунку і смузі scrollbar, перетягнув повзунок у межах scrollbar (`scrollTop` 300 → 441) і на фон праворуч і ліворуч — `click` не надсилався, вікно відкрите.
+- Надіслав підмінені події `pointerdown` на scrollbar і `click` поза вікном — вікно закрилося.
+
+Після виправлень ручного рев'ю (`md:self-start`, `isOutsideBox()`):
+
+- Виміряв зображення в iframe з реальними, повними і довгими підміненими даними — 375 px: 311×311, вертикально; 768, 1024, 1280 px: 288×288, поруч; на 1024 px перше завантаження дало «Could not load characters», повтор через 5 с успішний.
+- Клікнув мишею в порожнє місце під зображенням, у правий нижній відступ і по тексту — вікно відкрите.
+- Протягнув мишею зсередини на фон і з фону всередину — вікно відкрите.
+- Виділив мишею текст усередині вікна і зсередини на фон — вікно відкрите.
+- Клікнув мишею по повзунку і смузі scrollbar, перетягнув повзунок у межах (`scrollTop` 0 → 441) і на фон праворуч і ліворуч — вікно відкрите.
+- Клікнув мишею по фону — вікно закрилося, фокус на картці.
+- Перша серія цих кліків пройшла в координатах 1:1 до скриншота, тому протягування «назовні» закінчились усередині; повторив їх у правильних координатах.
+- Надіслав підмінені події: scrollbar → `click` поза вікном, фон → `click` у межах вікна, scrollbar → `click` на scrollbar — вікно відкрите; фон → фон — вікно закрилося.
+- Відкрив мишею Jerry Smith у темній темі — зображення 288×288, фокус на кнопці закриття; скриншот.
+- Натиснув Tab і Shift+Tab по 3 рази — фокус на кнопці закриття.
+- Прокрутив коліщатком на фоні — `scrollY` лишився 500, зсуву контенту немає, `overflow: hidden`, `scrollbar-gutter: stable`.
+- Клікнув мишею кнопку закриття — фокус на Jerry Smith, `scrollY` 500, стилі на `<html>` прибрано.
+- Перемкнув на світлу тему, Tab до Rick Sanchez, Enter — вікно відкрите, зображення 288×288; скриншот; Escape — фокус на картці з `:focus-visible`.
+- Відкрив і закрив вікно на сторінці без скролу («Abradolf») — зсув 0 px, gutter не додано.
+- Порахував запити — 0 нових API-запитів; прочитав консоль — помилок немає.
+
+Перевірка знахідок `/code-review` (до виправлень):
+
+- Скриптом викликав `close()` на A і в тій самій задачі клікнув картку B — вікно B відкрите; пізній `close` прийшов на від'єднаний dialog A, стан не змінився; з `requestClose()` так само.
+- Скриптом викликав `close()` або `requestClose()` на A і знову клікнув картку A — вікно не відкрилося; після пізнього `close` `selected=null`, `openerRef=null`.
+- Скриптом надіслав `close` на від'єднаний dialog A при відкритому B — стан не змінився; після unmount на елементі лишився лише `__reactEvents`.
+- Натиснув браузерним інструментом (не людиною, з малими інтервалами) Escape і одразу Enter на тій самій картці (3 спроби) — у 2 спробах Enter прийшов через ~5 мс після Escape, `close` ще через ~8 мс, вікно не відкрилося.
+- Закрив вікно кнопкою або Escape і клікнув мишею ту саму картку — `close` приходив через 12–19 мс, клік через 100–350 мс, вікно відкрилося.
+- Звичайне вікно: клікнув мишею по тексту — фокус на `DIALOG`; Shift+Tab — фокус на `BODY`, поза вікном.
+- Звичайне вікно: клікнув мишею по тексту, натиснув Tab — фокус на кнопці закриття.
+- Звичайне вікно: клікнув мишею по зображенню — фокус на `DIALOG`; Shift+Tab — фокус вийшов з документа (`docHasFocus=false`).
+- Звичайне вікно: клікнув мишею по порожньому місцю — фокус на `DIALOG`; Shift+Tab — фокус вийшов з документа (`docHasFocus=false`).
+- Звичайне вікно: клікнув мишею по порожньому місцю, натиснув Tab, ще раз Tab, потім Shift+Tab — щоразу фокус на кнопці закриття.
+- Довге вікно: клікнув мишею по тексту — фокус на `DIALOG`; Shift+Tab — фокус вийшов з документа.
+- Довге вікно: клікнув мишею по зображенню — фокус на `DIALOG`; Tab — кнопка закриття.
+- Довге вікно: клікнув мишею по порожньому місцю — фокус на `DIALOG`; Shift+Tab — фокус вийшов з документа.
+- Довге вікно: клікнув мишею по scrollbar — фокус на `DIALOG`; Shift+Tab — фокус вийшов з документа.
+- Викликав скриптом `dialog.focus()` і натиснув Tab — кнопка закриття; знову `dialog.focus()` і Shift+Tab — фокус вийшов з документа.
+- Тимчасово додав у сторінці слухач з умовою `atBoundary`: клік по тексту і Shift+Tab, клік по scrollbar і Shift+Tab, клік по порожньому місцю і Tab, потім Shift+Tab з кнопки закриття — щоразу фокус на кнопці закриття; слухач видалено.
+
+Після виправлень `/code-review` (`DetailsSession`, `atBoundary`):
+
+- Скриптом викликав `close()` на A і клікнув B; `close()` на A і знову A; `requestClose()` на A і B; `requestClose()` на A і знову A — щоразу новий сеанс і новий dialog, вікно відкрите; пізній `close` стан не змінив.
+- Скриптом викликав збережений `onClose` вікна A після відкриття B і після повторного відкриття A — сеанс, відкривач і фокус не змінилися.
+- Натиснув браузерним інструментом (не людиною, з малими інтервалами) Escape і одразу Enter (3 спроби) та Escape і одразу Space — у 4 із 4 вікно відкрите; в одній спробі гонка відбулася: новий сеанс змонтовано до пізнього `close` старого.
+- Закрив вікно кнопкою або Escape і клікнув мишею ту саму картку — відкрито нові сеанси; кнопка закриття — `session=null`, фокус на картці.
+- Скриптом 40 разів відкрив і закрив вікно (20 карток × 2, кнопкою або `requestClose()`) — помилок 0, `sessionIdRef` +40, `sessionRef` дорівнював `session`, деталі збіглися з API, фокус на своїй картці, 0 нових запитів.
+- Клікнув мишею по тексту, зображенню і порожньому місцю у звичайному вікні та по тексту, зображенню, порожньому місцю і scrollbar у довгому, після кожної дії натиснув Tab і Shift+Tab — фокус на кнопці закриття, `docHasFocus=true`.
+- Викликав скриптом `dialog.focus()` і натиснув Shift+Tab, Tab, Shift+Tab двічі і Tab — фокус на кнопці закриття.
+- Надіслав підмінені події scrollbar → `click` поза вікном — вікно відкрите, зображення 288×288.
+- Перетягнув мишею повзунок scrollbar на фон і протягнув зсередини на фон — вікно відкрите; клікнув по фону — закрилося, фокус на картці.
+- Ввів «Rick» і під час debounce відкрив Morty Smith зі старих результатів — після оновлення вікно відкрите з Morty Smith; закрив при `scrollY` 600 — фокус у полі пошуку, `scrollY` 600, запит «Rick», 20 карток, 1 запит (сам пошук).
+- Відкрив і закрив вікно скриптом на сторінці зі скролом і без нього — зсув 0 px; зі скролом `overflow: hidden` і `scrollbar-gutter: stable`, після закриття стилі прибрано; без скролу gutter не додано.
+- Відкрив мишею Rick Sanchez у темній і світлій темі — зображення квадратне; скриншоти; прокрутив коліщатком на фоні — `scrollY` не змінився; тему повернуто на темну.
+- Один раз головна сторінка показала «Failed to fetch»; натиснув «Try again» — статус 200, 20 карток; статус збою не зафіксовано, причину не встановлено.
+- Прочитав консоль — помилок немає.
+
+Не перевірено: Claude не виконував емуляцію сенсорного пристрою (немає такого інструмента; мобільну емуляцію вручну виконала користувачка, але тестування на реальному телефоні не проводилось), Firefox, Safari, overlay-scrollbar, сенсорні дотики, реальний iPhone, швидкість живого вводу людиною.
+
+Перевірки, які виконала користувачка вручну:
+
+- Ручне тестування Feature 4 після початкової реалізації, до подальших виправлень під час рев'ю — 29 із 29 перевірок успішні: основна функціональність 8/8, клавіатура та фокус 5/5, дизайн та прокручування 7/7, пошук 3/3, мобільна версія 4/4, консоль та Network 2/2.
+- У режимі емуляції мобільного пристрою після закриття модального вікна картка не залишається піднятою із зеленою рамкою; виправлення hover не потрібне.
+- Функціональних проблем не виявлено.

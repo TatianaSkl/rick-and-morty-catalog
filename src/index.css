@@ -1,3 +1,9 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Lock page scroll while a modal dialog is open. CharacterModal reserves the
+   scrollbar space (scrollbar-gutter) only when the page had a scrollbar. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
