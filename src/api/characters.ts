@@ -2,8 +2,15 @@ import type { Character, CharactersResponse } from '../types/character'
 
 const CHARACTERS_URL = 'https://rickandmortyapi.com/api/character'
 
-export async function fetchCharacters(signal: AbortSignal): Promise<Character[]> {
-  const response = await fetch(CHARACTERS_URL, { signal })
+export async function fetchCharacters(name: string, signal: AbortSignal): Promise<Character[]> {
+  const url = name === '' ? CHARACTERS_URL : `${CHARACTERS_URL}/?name=${encodeURIComponent(name)}`
+  const response = await fetch(url, { signal })
+
+  // The API answers 404 when a name search has no matches: that is an empty result,
+  // not a loading error. A 404 for the catalog itself (no name) is still an error.
+  if (response.status === 404 && name !== '') {
+    return []
+  }
 
   if (!response.ok) {
     throw new Error(`Request failed with status ${response.status}`)

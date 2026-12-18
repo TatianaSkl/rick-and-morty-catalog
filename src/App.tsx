@@ -1,10 +1,12 @@
 import { CharacterCard } from './components/CharacterCard'
+import { EmptyState } from './components/EmptyState'
 import { ErrorMessage } from './components/ErrorMessage'
 import { Loader } from './components/Loader'
+import { SearchInput } from './components/SearchInput'
 import { useCharacters } from './hooks/useCharacters'
 
 function App() {
-  const { state, retry } = useCharacters()
+  const { query, setQuery, state, retry } = useCharacters()
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -17,9 +19,13 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <SearchInput value={query} onChange={setQuery} />
+        </div>
         {state.status === 'loading' && <Loader />}
         {state.status === 'error' && <ErrorMessage details={state.error} onRetry={retry} />}
-        {state.status === 'success' && (
+        {state.status === 'success' && state.characters.length === 0 && <EmptyState />}
+        {state.status === 'success' && state.characters.length > 0 && (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {state.characters.map((character) => (
               <CharacterCard key={character.id} character={character} />
